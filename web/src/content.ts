@@ -1,3 +1,4 @@
+import { MM_SCENE_KEYS, MM_SCENES, MM_SENTENCES, MM_WORDS } from './content-mm';
 export type Level = 1 | 2 | 3 | 4 | 5 | 6;
 export type Scenario =
     | 'basics'
@@ -26,7 +27,31 @@ export type Scenario =
     | 'directions'
     | 'bank'
     | 'opinion'
-    | 'presentation';
+    | 'presentation'
+    | 'intro'
+    | 'cafe'
+    | 'taxi'
+    | 'help'
+    | 'money'
+    | 'supermarket'
+    | 'transport'
+    | 'hotel'
+    | 'bank'
+    | 'thanks'
+    | 'phone'
+    | 'neighbours'
+    | 'invite'
+    | 'apologise'
+    | 'barber'
+    | 'disagree'
+    | 'embassy'
+    | 'emergency'
+    | 'gym'
+    | 'internet'
+    | 'market'
+    | 'meetings'
+    | 'police'
+    | 'university';
 
 export type Interest = 'football' | 'food' | 'films' | 'music' | 'tech' | 'sport';
 export type Sentence = { id: string; sc: Scenario; lv: Level; en: string; ar: string; it?: Interest };
@@ -3262,6 +3287,19 @@ export const TIMES: { value: string; label: string; hour: number }[] = [
     { value: 'evening', label: 'بالليل', hour: 20 },
     { value: 'night', label: 'قبل النوم', hour: 22 },
 ];
+
+// مشمش's course joins Lisan's: its own situations, its own items, and a recorded
+// line for every one of them.
+SENTENCES.push(...MM_SENTENCES);
+WORDS.push(...MM_WORDS);
+Object.assign(SCENARIOS, MM_SCENES);
+// Every goal walks through مشمش's situations too, so the recorded items are part
+// of the plan instead of a shelf nobody visits.
+(PLANS.general as Scenario[]).push(...MM_SCENE_KEYS);
+(PLANS.travel as Scenario[]).push(...MM_SCENE_KEYS.filter((s) => ['cafe','taxi','hotel','money','transport','help','market','emergency','embassy'].indexOf(s) >= 0));
+(PLANS.work as Scenario[]).push(...MM_SCENE_KEYS.filter((s) => ['meetings','phone','work','police','bank','internet','gym'].indexOf(s) >= 0));
+(PLANS.interviews as Scenario[]).push(...MM_SCENE_KEYS.filter((s) => ['intro','work','meetings','phone'].indexOf(s) >= 0));
+(PLANS.study as Scenario[]).push(...MM_SCENE_KEYS.filter((s) => ['university','internet','gym','library'].indexOf(s) >= 0));
 
 export const sentenceById = new Map(SENTENCES.map((s) => [s.id, s]));
 export const wordById = new Map(WORDS.map((w) => [w.id, w]));

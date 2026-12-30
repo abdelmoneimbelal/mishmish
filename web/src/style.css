@@ -1116,3 +1116,47 @@ html[data-theme="dark"] .p2-home-hero { border-color: rgba(255, 122, 53, 0.34); 
 /* The page breathes: every scrollable screen keeps room for the dock and the
    floating button instead of ending under them. */
 .p2-screen, .ls-screen { padding-bottom: 150px; }
+
+/* ── The course ladder in مشمش's shape ─────────────────────────────────────
+   The old editorial ladder was thin rules and small type. A game's path is
+   big, round, and tappable: cards that sit on their shadow, terra for the
+   thing you press, and a level strip you can hit with a thumb. */
+.ls-screen { padding-bottom: 160px; }
+.ls-display { font-family: var(--font-ar); font-weight: 900; font-size: 30px; line-height: 1.2; letter-spacing: 0; }
+.ls-lead { font-size: 15.5px; line-height: 1.6; color: var(--ink-2, #6b5445); }
+.ls-label { font-weight: 800; color: var(--mm-terra-dark); font-size: 11.5px; letter-spacing: 0; }
+.ls-list { display: grid; gap: 10px; }
+.ls-list > * {
+    border-radius: 22px; border: 2px solid var(--line); background: var(--mm-paper);
+    box-shadow: 0 4px 0 var(--line-strong); padding: 14px 16px; min-height: 72px;
+}
+.ls-list > *:active { transform: translateY(3px); box-shadow: 0 0 0 var(--line-strong); }
+.ls-pill {
+    border-radius: 999px; padding: 8px 14px; font: 800 13px/1 var(--font-ar);
+    background: var(--mm-paper); border: 2px solid var(--line); color: var(--ink);
+}
+.ls-pill-solid {
+    background: var(--mm-terra); color: #fff; border: 0; border-radius: 20px;
+    box-shadow: 0 4px 0 var(--mm-terra-dark); font: 900 18px/1 var(--font-ar);
+    min-height: 56px; padding: 0 22px; width: 100%;
+}
+.ls-pill-solid:active { transform: translateY(4px); box-shadow: 0 0 0 var(--mm-terra-dark); }
+.ls-bar { height: 12px; border-radius: 8px; background: var(--mm-ring-bg); overflow: hidden; }
+.ls-bar-fill { height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--mm-gold), var(--mm-terra)); }
+.ls-note, .ls-result { border-radius: 22px; border: 2px solid var(--line); background: var(--mm-paper); box-shadow: 0 4px 0 var(--line-strong); padding: 14px 16px; }
+.ls-center .ls-display { font-size: 34px; }
+.ls-iconbtn { border-radius: 16px; }
+
+/* Rows on review, account and settings: tall, round, and easy to hit. */
+.p2-rows { display: grid; gap: 10px; }
+.p2-row {
+    border-radius: 20px; border: 2px solid var(--line); background: var(--mm-paper);
+    box-shadow: 0 4px 0 var(--line-strong); padding: 14px 16px; min-height: 64px;
+}
+.p2-row:active { transform: translateY(3px); box-shadow: 0 0 0 var(--line-strong); }
+.p2-sec { margin-top: 18px; }
+.p2-sec-title { font-size: 19px; font-weight: 900; }
+.p2-sec-meta, .p2-plan-note { font-size: 12.5px; color: var(--ink-2, #6b5445); }
+.p2-rem-t { font-weight: 800; font-size: 15.5px; }
+.p2-rem-m, .p2-rem-body { font-size: 12.5px; color: var(--ink-2, #6b5445); }
+.p2-seg-row { border-radius: 16px; }
