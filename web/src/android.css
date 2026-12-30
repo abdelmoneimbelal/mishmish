@@ -1,0 +1,25 @@
+:root {
+    --ds-page: #f7f3ea;
+    --ds-font-text: "Lisan Latin", Arial, sans-serif;
+}
+html, body { background: var(--ds-page); }
+body { overscroll-behavior: none; }
+.ls-card {
+    min-height: 100vh;
+    padding: calc(env(safe-area-inset-top, 0px) + 14px) 26px calc(env(safe-area-inset-bottom, 0px) + 26px);
+    background: var(--ds-page);
+}
+.ls-app { max-width: 560px; }
+.ls-app, .ls-app * { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.ls-app .p2-screen, .ls-app .p2-sess { padding-inline: 0; }
+
+/* Full bleed: the page, the card and the root all take the same surface, so no
+   light gutter shows around the dark pane. The content inset stays on .ls-card. */
+html[data-theme="dark"] { --ds-page: #14110e; background: #14110e; }
+html[data-theme="dark"] body, html[data-theme="dark"] #root { background: #14110e; }
+html[data-theme="dark"] .ls-card { background: #14110e; }
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) { --ds-page: #14110e; background: #14110e; }
+    html:not([data-theme="light"]) body, html:not([data-theme="light"]) #root { background: #14110e; }
+    html:not([data-theme="light"]) .ls-card { background: #14110e; }
+}

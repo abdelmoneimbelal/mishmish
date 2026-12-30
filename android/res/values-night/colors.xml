@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Night: the warm dark surface the page uses, so the window behind the
+         WebView never flashes light before the page paints. -->
+    <color name="page">#161311</color>
+</resources>

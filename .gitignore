@@ -1,0 +1,8 @@
+node_modules/
+android/assets/www/app.js
+*.apk
+*.jks
+*.keystore
+*.pass
+.DS_Store
+android/assets/www/voice/

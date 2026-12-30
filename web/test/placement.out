@@ -1,0 +1,124 @@
+
+  ../../../tmp/placement.test.js  848.7kb
+
+⚡ Done in 31ms
+PASS  placement asks items from all six levels
+PASS  placement asks the same count at every level
+PASS  placement size
+PASS  placement has no duplicates
+PASS  all right places at C2
+PASS  one slip at C2 still places at C1
+PASS  A1+A2 cleared, B1 failed places at A2
+PASS  only A1 cleared places at A1
+PASS  failing A2 but acing B2 cannot skip a level
+PASS  score is the percentage of items right
+PASS  byLevel is kept for every level asked
+PASS  placed at A1: no chapter is marked done
+PASS  placed at A1: the ladder starts there
+PASS  placed at A1: the record is durable
+PASS  placed at A1: no certificate offered for skipped levels
+PASS  placed at A1: skipped levels read as placed past
+PASS  placed at A2: no chapter is marked done
+PASS  placed at A2: the ladder starts there
+PASS  placed at A2: the record is durable
+PASS  placed at A2: no certificate offered for skipped levels
+PASS  placed at A2: skipped levels read as placed past
+PASS  placed at B1: no chapter is marked done
+PASS  placed at B1: the ladder starts there
+PASS  placed at B1: the record is durable
+PASS  placed at B1: no certificate offered for skipped levels
+PASS  placed at B1: skipped levels read as placed past
+PASS  placed at B2: no chapter is marked done
+PASS  placed at B2: the ladder starts there
+PASS  placed at B2: the record is durable
+PASS  placed at B2: no certificate offered for skipped levels
+PASS  placed at B2: skipped levels read as placed past
+PASS  placed at C1: no chapter is marked done
+PASS  placed at C1: the ladder starts there
+PASS  placed at C1: the record is durable
+PASS  placed at C1: no certificate offered for skipped levels
+PASS  placed at C1: skipped levels read as placed past
+PASS  placed at C2: no chapter is marked done
+PASS  placed at C2: the ladder starts there
+PASS  placed at C2: the record is durable
+PASS  placed at C2: no certificate offered for skipped levels
+PASS  placed at C2: skipped levels read as placed past
+PASS  migration drops chapters a placement stamped as done
+PASS  migration keeps real progress
+PASS  placed at A1: first session is not empty
+PASS  placed at A1: first session runs in first-chapter mode
+PASS  placed at A1: first session opens chapter one
+PASS  placed at A1: first session stays inside the placed level
+PASS  placed at A1: first session takes the chapter's topic
+PASS  placed at A2: first session is not empty
+PASS  placed at A2: first session runs in first-chapter mode
+PASS  placed at A2: first session opens chapter one
+PASS  placed at A2: first session stays inside the placed level
+PASS  placed at A2: first session takes the chapter's topic
+PASS  placed at B1: first session is not empty
+PASS  placed at B1: first session runs in first-chapter mode
+PASS  placed at B1: first session opens chapter one
+PASS  placed at B1: first session stays inside the placed level
+PASS  placed at B1: first session takes the chapter's topic
+PASS  placed at B2: first session is not empty
+PASS  placed at B2: first session runs in first-chapter mode
+PASS  placed at B2: first session opens chapter one
+PASS  placed at B2: first session stays inside the placed level
+PASS  placed at B2: first session takes the chapter's topic
+PASS  placed at C1: first session is not empty
+PASS  placed at C1: first session runs in first-chapter mode
+PASS  placed at C1: first session opens chapter one
+PASS  placed at C1: first session stays inside the placed level
+PASS  placed at C1: first session takes the chapter's topic
+PASS  placed at C2: first session is not empty
+PASS  placed at C2: first session runs in first-chapter mode
+PASS  placed at C2: first session opens chapter one
+PASS  placed at C2: first session stays inside the placed level
+PASS  placed at C2: first session takes the chapter's topic
+PASS  placed at A1: a normal session draws nothing below the level
+PASS  placed at A1: a normal session is still a session
+PASS  placed at A2: a normal session draws nothing below the level
+PASS  placed at A2: a normal session is still a session
+PASS  placed at B1: a normal session draws nothing below the level
+PASS  placed at B1: a normal session is still a session
+PASS  placed at B2: a normal session draws nothing below the level
+PASS  placed at B2: a normal session is still a session
+PASS  placed at C1: a normal session draws nothing below the level
+PASS  placed at C1: a normal session is still a session
+PASS  placed at C2: a normal session draws nothing below the level
+PASS  placed at C2: a normal session is still a session
+PASS  abandoning the test leaves the record as it was
+PASS  abandoning the test adds no chapters
+PASS  a fresh install has no placement at all
+PASS  plan for work: has three opening topics
+PASS  plan for work: says what it starts with
+PASS  plan for work: first session is built
+PASS  plan for work: nothing on the profile mentions interests
+PASS  plan for travel: has three opening topics
+PASS  plan for travel: says what it starts with
+PASS  plan for travel: first session is built
+PASS  plan for travel: nothing on the profile mentions interests
+PASS  plan for interviews: has three opening topics
+PASS  plan for interviews: says what it starts with
+PASS  plan for interviews: first session is built
+PASS  plan for interviews: nothing on the profile mentions interests
+PASS  plan for study: has three opening topics
+PASS  plan for study: says what it starts with
+PASS  plan for study: first session is built
+PASS  plan for study: nothing on the profile mentions interests
+PASS  plan for general: has three opening topics
+PASS  plan for general: says what it starts with
+PASS  plan for general: first session is built
+PASS  plan for general: nothing on the profile mentions interests
+PASS  the plan differs by goal, not by a generic default
+PASS  a C1 profile gets harder content than an A1 profile
+PASS  worst score places at A1
+PASS  A1 placement leaves the ladder at A1
+PASS  A1 placement marks nothing as past
+PASS  A1 placement still yields a first session
+PASS  A1 placement reports A1 progress as untouched
+PASS  best score places at C2
+PASS  C2 placement still yields a session
+PASS  C2 placement draws C2 items
+
+118 passed, 0 failed
