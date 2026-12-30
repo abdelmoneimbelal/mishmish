@@ -980,3 +980,103 @@ html[data-theme="dark"] .p2-nav-on { background: var(--mm-terra-wash); color: va
     padding: 16px 16px 14px;
 }
 html[data-theme="dark"] .p2-home-hero { border-color: rgba(255, 122, 53, 0.34); box-shadow: 0 4px 0 rgba(255, 122, 53, 0.16); }
+
+/* ── مشمش's own shape: one big screen, three doors, one button ───────────── */
+.mmh {
+    display: flex; flex-direction: column; gap: 14px;
+    padding: calc(14px + env(safe-area-inset-top)) 18px calc(150px + env(safe-area-inset-bottom));
+    max-width: 470px; margin: 0 auto;
+}
+.mmh-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.mmh-hi { font: 800 20px/1.2 var(--font-ar); color: var(--ink); }
+
+.mmh-hero { display: flex; align-items: flex-end; gap: 6px; margin-top: 2px; }
+.mmh-bubble {
+    position: relative; flex: 1; min-width: 0;
+    background: var(--mm-paper); border: 2px solid var(--line);
+    border-radius: 22px 22px 22px 6px; padding: 12px 14px;
+    box-shadow: 0 3px 0 var(--line-strong);
+}
+.mmh-bubble b { display: block; font: 800 12px/1.2 var(--font-ar); color: var(--mm-terra-dark); margin-bottom: 2px; }
+.mmh-bubble span { display: block; font: 700 15px/1.45 var(--font-ar); color: var(--ink); }
+
+.mmh-level {
+    background: var(--mm-paper); border: 2px solid var(--line); border-radius: 24px;
+    padding: 14px 16px 16px; box-shadow: 0 4px 0 var(--line-strong);
+}
+.mmh-level-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.mmh-level-k { font: 800 13px/1 var(--font-ar); color: var(--ink-2, #6b5445); }
+.mmh-level .mm-level-num { font-size: 17px; }
+.mmh-level .mm-level-xp { font-size: 12px; }
+.mmh-level .mm-level-track { height: 12px; border-radius: 8px; }
+.mmh-level .mm-level-track i { border-radius: 8px; }
+
+.mmh-path {
+    background: var(--mm-paper); border: 2px solid var(--line); border-radius: 24px;
+    padding: 14px 16px 16px; box-shadow: 0 4px 0 var(--line-strong);
+}
+.mmh-path-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.mmh-path-k { font: 800 15px/1.2 var(--font-ar); color: var(--ink); }
+.mmh-path-n { font: 700 11.5px/1 var(--font-ar); color: var(--ink-3, #9a8270); }
+.mmh-nodes { display: flex; align-items: flex-start; justify-content: space-between; position: relative; }
+.mmh-nodes::before {
+    content: ''; position: absolute; inset-inline: 14px; top: 21px; height: 5px; border-radius: 5px;
+    background: repeating-linear-gradient(90deg, var(--mm-ring-bg) 0 8px, transparent 8px 14px);
+}
+.mmh-node-wrap { position: relative; z-index: 1; display: grid; justify-items: center; gap: 5px; }
+.mmh-node {
+    width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--mm-ring-bg); color: var(--ink-3, #9a8270); border: 3px solid transparent;
+}
+.mmh-node-on { background: var(--mm-teal); color: #fff; box-shadow: 0 3px 0 rgba(14, 147, 132, 0.35); }
+.mmh-node-today { border-color: var(--mm-terra); background: var(--mm-paper); color: var(--mm-terra); width: 52px; height: 52px; margin-top: -4px; }
+.mmh-node-today.mmh-node-on { background: var(--mm-terra); color: #fff; }
+.mmh-node-dot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; opacity: 0.5; }
+.mmh-node-lbl { font: 700 11px/1 var(--font-ar); color: var(--ink-3, #9a8270); }
+
+.mmh-today {
+    display: grid; gap: 3px; padding: 14px 16px;
+    background: linear-gradient(170deg, var(--mm-paper), var(--mm-terra-wash));
+    border: 2px solid rgba(241, 101, 31, 0.30); border-radius: 24px;
+    box-shadow: 0 4px 0 rgba(241, 101, 31, 0.18);
+}
+.mmh-today-k { font: 800 11.5px/1.2 var(--font-ar); color: var(--mm-terra-dark); }
+.mmh-today-t { font: 900 24px/1.25 var(--font-ar); color: var(--ink); }
+.mmh-today-m { font: 700 12.5px/1.4 var(--font-ar); color: var(--ink-2, #6b5445); }
+
+.mmh-words { display: flex; align-items: center; justify-content: center; gap: 14px; font: 700 13px/1 var(--font-ar); color: var(--ink-2, #6b5445); }
+.mmh-words b { font-size: 17px; color: var(--ink); }
+.mmh-words i { width: 1px; height: 16px; background: var(--line-strong); }
+.mmh-foot-gap { height: 4px; }
+
+/* The button he presses: round, terra, floating over everything. */
+.mmfab {
+    position: fixed; z-index: 40; inset-inline-end: 18px;
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 0 22px 0 18px; height: 60px; border: 0; border-radius: 30px;
+    background: var(--mm-terra); color: #fff; font: 900 17px/1 var(--font-ar);
+    box-shadow: 0 5px 0 var(--mm-terra-dark), 0 16px 24px -14px rgba(42, 26, 18, 0.5);
+    cursor: pointer; transition: transform 0.07s ease, box-shadow 0.07s ease;
+}
+.mmfab:active { transform: translateY(5px); box-shadow: 0 0 0 var(--mm-terra-dark); }
+.mmfab span { white-space: nowrap; }
+
+/* The dock: three quiet doors. */
+.mmdock {
+    position: fixed; z-index: 39; inset-inline: 0; bottom: 0;
+    display: flex; justify-content: space-around; align-items: flex-end;
+    padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--mm-paper) 92%, transparent);
+    backdrop-filter: blur(12px);
+    border-top: 2px solid var(--line);
+    max-width: 470px; margin: 0 auto;
+}
+.mmdock-item {
+    flex: 1; display: grid; justify-items: center; gap: 3px; padding: 6px 0 2px;
+    border: 0; background: none; cursor: pointer;
+    font: 800 11.5px/1 var(--font-ar); color: var(--ink-3, #9a8270);
+}
+.mmdock-item span { letter-spacing: 0; }
+.mmdock-on { color: var(--mm-terra); }
+.mmdock-on::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--mm-terra); }

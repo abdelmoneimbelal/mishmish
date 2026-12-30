@@ -18,10 +18,10 @@ import { EMPTY_COURSE } from './course';
 import { resetLevel } from './chapters';
 import type { CourseState } from './course';
 import { SessionView2 } from './SessionView2';
-import { HomeView } from './HomeView';
+import { MishmishHome as HomeView } from './MishmishHome';
 import { ResultView } from './ResultView';
 import { SettingsView } from './SettingsView';
-import { FloatingNav } from './Nav';
+import { MishmishNav as FloatingNav } from './MishmishNav';
 import { ReviewView, dueToday } from './ReviewView';
 import { AccountView } from './AccountView';
 import type { NavPlace } from './Nav';
@@ -395,6 +395,7 @@ export function App() {
                 {navHere ? (
                     <FloatingNav
                         here={navHere}
+                        onStart={navHere === 'home' ? start : undefined}
                         onGo={(place: NavPlace) => {
                             if (navHere === place) {
                                 window.scrollTo({ top: 0, behavior: 'smooth' });
