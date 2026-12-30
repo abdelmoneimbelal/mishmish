@@ -14,9 +14,7 @@ const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July
 
 function greeting(now: Date): string {
     const h = now.getHours();
-    if (h < 5) return t('لسه صاحي؟', 'Still up?');
-    if (h < 12) return t('صباح الخير', 'Good morning');
-    if (h < 17) return t('نهارك سعيد', 'Good afternoon');
+    if (h >= 5 && h < 12) return t('صباح الخير', 'Good morning');
     return t('مساء الخير', 'Good evening');
 }
 

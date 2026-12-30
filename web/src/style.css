@@ -1080,3 +1080,39 @@ html[data-theme="dark"] .p2-home-hero { border-color: rgba(255, 122, 53, 0.34); 
 .mmdock-item span { letter-spacing: 0; }
 .mmdock-on { color: var(--mm-terra); }
 .mmdock-on::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--mm-terra); }
+
+/* ── The rest of the app in مشمش's shape ───────────────────────────────────
+   Same tokens, but every screen gets the softer, bigger, rounder reading:
+   a page head that is a sentence rather than a caption, cards that sit on
+   their own shadow, and rows tall enough to hit with a thumb. */
+.p2-head-title,
+.p2-screen > h1,
+.ls-h1 { font-family: var(--font-ar); font-weight: 900; letter-spacing: 0; }
+.p2-head-title { font-size: 26px; line-height: 1.25; }
+.p2-kicker { font-size: 11.5px; font-weight: 800; color: var(--mm-terra-dark); letter-spacing: 0; }
+.p2-card,
+.p2-rowcard,
+.ls-card {
+    border-radius: 24px;
+    border-width: 2px;
+    box-shadow: 0 4px 0 var(--line-strong);
+    padding: 18px 16px;
+}
+.p2-rowcard { min-height: 76px; }
+.p2-rowcard-t { font-size: 17px; font-weight: 800; }
+.p2-rowcard-m { font-size: 12.5px; }
+.p2-sec-title { font-size: 19px; font-weight: 900; }
+.p2-link { font-weight: 800; color: var(--mm-terra-dark); }
+.p2-chip,
+.p2-chip-word { border-radius: 14px; min-height: 44px; font-weight: 800; }
+.p2-opt, .p2-option { border-radius: 18px; }
+.p2-week-dot { border-radius: 8px; }
+.p2-streak-chip { border-radius: 999px; }
+.p2-sess-top { padding-top: 6px; }
+.p2-feedback { border-radius: 18px; }
+.ls-iconbtn { border-radius: 16px; }
+.p2-sheet-inner, .p2-sheet { border-radius: 28px 28px 0 0; }
+
+/* The page breathes: every scrollable screen keeps room for the dock and the
+   floating button instead of ending under them. */
+.p2-screen, .ls-screen { padding-bottom: 150px; }

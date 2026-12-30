@@ -10,9 +10,7 @@ const DAY_NAMES = ['الأحد', 'الاتنين', 'التلات', 'الأربع
 
 function greeting(now: Date): string {
     const h = now.getHours();
-    if (h < 5) return 'لسه صاحي؟';
-    if (h < 12) return 'صباح الخير';
-    if (h < 17) return 'نهارك سعيد';
+    if (h >= 5 && h < 12) return 'صباح الخير';
     return 'مساء الخير';
 }
 

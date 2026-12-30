@@ -12,10 +12,9 @@ import { GoalRing, LevelBar, Mascot, StreakPill, useGame } from './mishmish';
 const DAY_NAMES = ['الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
 
 function greeting(now: Date): string {
+    // Two plain greetings, nothing else: the warm words live in مشمش's bubble.
     const h = now.getHours();
-    if (h < 5) return t('لسه صاحي؟', 'Still up?');
-    if (h < 12) return t('صباح الخير', 'Good morning');
-    if (h < 17) return t('نهارك سعيد', 'Good afternoon');
+    if (h >= 5 && h < 12) return t('صباح الخير', 'Good morning');
     return t('مساء الخير', 'Good evening');
 }
 
@@ -42,10 +41,10 @@ export function MishmishHome(props: {
     const days = game.doneDays.length;
 
     const line = doneToday
-        ? t('جلسة النهاردة خلصت. لو عايز، فيه زيادة.', "Today's session is done. An extra one is here.")
+        ? t('خلصنا النهاردة. لو عايز زيادة أنا هنا.', "Done for today. I'm here if you want more.")
         : due > 0
-          ? t(`عندك ${ar(due)} كلمة مستنية تراجعها.`, `${due} words are waiting to be reviewed.`)
-          : t('يلا نتعلم حاجة جديدة؟', 'Shall we learn something new?');
+          ? t('مشمش مستنيك.', 'Mishmish is waiting for you.')
+          : t('يلا نخلّص النهاردة.', "Let's finish today.");
 
     // The path: the week's own rhythm, drawn as steps rather than a bar chart.
     const path = weekOrder(week).map((d) => ({ key: d.key, done: d.done, today: d.isToday, label: dayShort(d.label) }));
