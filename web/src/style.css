@@ -1240,3 +1240,34 @@ html[data-theme="dark"] .p2-home-hero { border-color: rgba(255, 122, 53, 0.34); 
 .p2-chap-lock { flex: 0 0 auto; color: var(--ink-3, #9a8270); }
 .p2-sec-title { font-size: 20px; }
 .p2-row-note { display: block; font: 700 12px/1.45 var(--font-ar); color: var(--ink-2, #6b5445); margin-top: 2px; }
+
+/* The dock's words must never clip: «النهاردة» is a long word at 11px. */
+.mmdock-item span { white-space: nowrap; font-size: 11px; letter-spacing: 0; }
+.mmdock-item { padding-inline: 2px; }
+
+/* Review: a short list you can read at a glance, then one button. */
+.p2-rem-t { font: 900 16px/1.35 var(--font-ar); color: var(--ink); }
+.p2-rem-m { font: 700 11.5px/1.4 var(--font-ar); color: var(--ink-3, #9a8270); }
+.p2-rem-body { display: grid; gap: 3px; }
+.p2-row-go { color: var(--mm-terra); }
+
+/* Me (progress) and settings: the same round, roomy rows. */
+.p2-acct-top {
+    display: flex; align-items: center; gap: 12px; padding: 16px;
+    background: linear-gradient(170deg, var(--mm-paper), var(--mm-terra-wash));
+    border: 2px solid rgba(241, 101, 31, 0.28); border-radius: 26px;
+    box-shadow: 0 4px 0 rgba(241, 101, 31, 0.16);
+}
+.p2-acct-avatar {
+    width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--mm-terra); color: #fff; font: 900 20px/1 var(--font-ar);
+    box-shadow: 0 3px 0 var(--mm-terra-dark);
+}
+.p2-acct-name { font: 900 19px/1.2 var(--font-ar); }
+.p2-acct-sub { font: 700 12.5px/1.4 var(--font-ar); color: var(--ink-2, #6b5445); }
+.p2-seg-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.p2-seg-row > * {
+    border-radius: 999px; border: 2px solid var(--line); background: var(--mm-paper);
+    padding: 10px 14px; font: 800 13px/1 var(--font-ar); min-height: 44px;
+}
+.p2-row-danger { color: var(--mm-red); }
