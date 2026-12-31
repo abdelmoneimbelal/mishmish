@@ -1287,3 +1287,23 @@ html[data-theme="dark"] .p2-home-hero { border-color: rgba(255, 122, 53, 0.34); 
 .p2-cal-key i { width: 11px; height: 11px; border-radius: 4px; }
 .p2-cal-key i:first-child { background: var(--mm-teal); }
 .p2-cal-big { font: 900 30px/1.1 var(--font-ar); color: var(--ink); }
+
+/* Progress residue: the page head, the day-map legend, and the three numbers. */
+.p2-head-title { font: 900 24px/1.25 var(--font-ar); color: var(--ink); letter-spacing: 0; }
+.p2-kicker { font: 800 11.5px/1 var(--font-ar); color: var(--mm-terra-dark); }
+.p2-cal-key i { background: var(--mm-teal) !important; border-radius: 4px; width: 11px; height: 11px; }
+.p2-cal-key i:nth-child(2) { background: var(--mm-gold) !important; }
+.p2-cal-key { display: flex; align-items: center; gap: 16px; }
+.ls-result-stats { display: flex; gap: 10px; }
+.ls-result-stat {
+    flex: 1; display: grid; gap: 2px; justify-items: center; padding: 14px 10px;
+    background: var(--mm-paper); border: 2px solid var(--line); border-radius: 20px;
+    box-shadow: 0 4px 0 var(--line-strong);
+}
+.ls-result-num { font: 900 26px/1.1 var(--font-ar); color: var(--mm-terra); }
+.ls-result-label { font: 700 12px/1.3 var(--font-ar); color: var(--ink-2, #6b5445); }
+.ls-hero { border-top: 0; }
+.ls-hero-title, .ls-title { font: 900 22px/1.3 var(--font-ar); letter-spacing: 0; }
+.ls-hero-sub, .ls-lead { font: 700 13px/1.6 var(--font-ar); color: var(--ink-2, #6b5445); }
+.ls-streak { font: 800 13px/1 var(--font-ar); }
+.ls-streak-dot { width: 8px; height: 8px; background: var(--mm-terra); }
