@@ -1,3 +1,4 @@
+@import './ds/tokens.css';
 @font-face { font-family: "Lisan Latin"; src: url("./fonts/plex-latin-var.woff2") format("woff2"); font-weight: 100 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Lisan Arabic"; src: url("./fonts/plex-ar-arabic-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Lisan Arabic"; src: url("./fonts/plex-ar-arabic-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
@@ -738,7 +739,7 @@ html[data-theme="dark"] body { --ds-page: #14110e; background: #14110e; }
     padding: 8px 14px;
     cursor: pointer;
 }
-.p2-seg-chip-on { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.p2-seg-chip-on { color: var(--ds-accent-ink); background: var(--ds-accent); border-color: var(--ds-accent); }
 
 /* The floating nav: over the screen, never in the way of the content above it. */
 .ls-app-nav { padding-bottom: 96px; }
@@ -1566,3 +1567,82 @@ html[data-theme="dark"] {
 .mmt-intro { justify-content: flex-start; }
 .mmt-result { min-height: calc(100vh - 140px); }
 .mmt-result { min-height: calc(100vh - 40px); }
+
+/* ============================================================
+   Phase 01 palette bridge.
+   The screens written before the design system read these
+   variables, so redefining them here moves the whole legacy
+   layer onto the new identity without touching its behaviour.
+   ============================================================ */
+.ls-app, body {
+  --paper: #f7f9fc;
+  --paper-2: #ffffff;
+  --sunken: #eef3fb;
+  --surface: #ffffff;
+  --ink: #0b1b34;
+  --ink-2: #33455f;
+  --ink-3: #66799a;
+  --line: #e3e9f2;
+  --line-strong: #cfd9e8;
+  --saffron: #2563ff;
+  --saffron-soft: #e6edff;
+  --green: #0fbf95;
+  --green-soft: #e2fbf3;
+  --clay: #d92d20;
+  --gold: #f0a020;
+  --hero-a: #0b1b34;
+  --hero-b: #12294a;
+  --mm-terra: #2563ff;
+  --mm-terra-dark: #1a4fe0;
+  --mm-terra-wash: #e6edff;
+  --mm-teal: #0fbf95;
+  --mm-teal-wash: #e2fbf3;
+  --mm-gold: #f0a020;
+  --mm-gold-wash: #fff5e3;
+  --mm-red: #d92d20;
+  --mm-red-wash: #fdecea;
+  --mm-paper: #ffffff;
+  --mm-shadow: 0 6px 18px rgba(11, 27, 52, 0.08);
+  --mm-ring-bg: #cfd9e8;
+  --ds-page: #f7f9fc;
+}
+html[data-theme="dark"] .ls-app, html[data-theme="dark"] body, html[data-theme="dark"] .ls-card {
+  --paper: #070f1e;
+  --paper-2: #0e1b30;
+  --sunken: #14263f;
+  --surface: #0e1b30;
+  --ink: #eaf1ff;
+  --ink-2: #c3d3ea;
+  --ink-3: #93a6c2;
+  --line: #1e3350;
+  --line-strong: #2a456b;
+  --saffron: #5b8cff;
+  --saffron-soft: #16294a;
+  --green: #35e0b0;
+  --green-soft: #0f2f3a;
+  --clay: #ff6b5e;
+  --gold: #ffc45c;
+  --hero-a: #10294c;
+  --hero-b: #0c1f3c;
+  --mm-terra: #5b8cff;
+  --mm-terra-dark: #3f74ff;
+  --mm-terra-wash: #16294a;
+  --mm-teal: #35e0b0;
+  --mm-teal-wash: #0f2f3a;
+  --mm-gold: #ffc45c;
+  --mm-gold-wash: #33280f;
+  --mm-red: #ff6b5e;
+  --mm-red-wash: #3a1512;
+  --mm-paper: #0e1b30;
+  --mm-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  --mm-ring-bg: #2a456b;
+  --ds-page: #070f1e;
+}
+
+/* The selected segment must win over `.p2-seg-row > *`, which paints every
+   child on the paper colour. Same property, higher specificity. */
+.p2-seg-row > .p2-seg-chip-on {
+    color: var(--ds-accent-ink);
+    background: var(--ds-accent);
+    border-color: var(--ds-accent);
+}

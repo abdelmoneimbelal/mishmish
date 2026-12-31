@@ -22,14 +22,19 @@ import { SessionView2 } from './SessionView2';
 import { MishmishHome as HomeView } from './MishmishHome';
 import { ResultView } from './ResultView';
 import { SettingsView } from './SettingsView';
-import { MishmishNav as FloatingNav } from './MishmishNav';
+import { TabBar } from './shell/TabBar';
+import type { TabKey } from './shell/TabBar';
+import { Splash } from './ds/ui';
+import { HomeDash } from './screens/HomeDash';
+import { TutorScreen } from './screens/Tutor';
+import { Welcome } from './screens/Welcome';
 import { ReviewView, dueToday } from './ReviewView';
 import { AccountView } from './AccountView';
 import type { NavPlace } from './Nav';
 import { primeSpeech } from './speech';
 import { useSaved } from './ui';
 
-type View = 'onboarding' | 'plan' | 'home' | 'session' | 'result' | 'progress' | 'course' | 'placement' | 'placementResult' | 'settings' | 'review' | 'account';
+type View = 'onboarding' | 'plan' | 'home' | 'session' | 'result' | 'progress' | 'course' | 'placement' | 'placementResult' | 'settings' | 'review' | 'account' | 'tutor';
 
 const EMPTY_STATS: Stats = { days: {}, streak: 0, lastDay: '', sessions: 0 };
 
@@ -127,6 +132,12 @@ export function App() {
     const stValue: Stats = demo.on ? demoStats() : stats.value;
 
     const [view, setView] = useState<View>(demo.on ? demo.view : saved ? 'home' : 'onboarding');
+    const [booted, setBooted] = useState(false);
+    const [welcomed, setWelcomed] = useState(false);
+    React.useEffect(() => {
+        const id = window.setTimeout(() => setBooted(true), 900);
+        return () => window.clearTimeout(id);
+    }, []);
     const [editing, setEditing] = useState(false);
     const [fresh, setFresh] = useState(false);
     const [session, setSession] = useState<Session | null>(null);
@@ -241,17 +252,18 @@ export function App() {
         setView('plan');
     };
 
-    const navHere: NavPlace | null =
-        view === 'home' ? 'home' : view === 'course' ? 'course' : view === 'review' ? 'review' : view === 'progress' ? 'progress' : view === 'account' ? 'account' : null;
-    const navView: Record<NavPlace, View> = { home: 'home', course: 'course', review: 'review', progress: 'progress', account: 'account' };
+    const navHere: TabKey | null =
+        view === 'home' ? 'home' : view === 'course' ? 'learn' : view === 'tutor' ? 'tutor' : view === 'progress' ? 'progress' : view === 'account' ? 'profile' : null;
+    const navView: Record<TabKey, View> = { home: 'home', learn: 'course', tutor: 'tutor', progress: 'progress', profile: 'account' };
 
     return (
         <FileCard
             lang={currentLang()}
             dir={currentLang() === 'en' ? 'ltr' : 'rtl'}
-            style={navHere ? { paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 104px)' } : undefined}
+            style={navHere ? { paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 96px)' } : undefined}
         >
-            <div className={`ls-app${navHere ? ' ls-app-nav' : ''}`}>
+            <div className={`ls-app ds-app${navHere ? ' ls-app-nav' : ''}`}>
+                {booted ? null : <Splash name="مشمش" sub="إنجليزي كل يوم" />}
                 {reviewRun ? (
                     <SessionView2
                         session={reviewRun}
@@ -279,6 +291,12 @@ export function App() {
                         result={placementResult}
                         onDone={applyPlacement}
                         onBack={() => setView('onboarding')}
+                    />
+                ) : !pValue && !welcomed ? (
+                    <Welcome
+                        onStart={() => setWelcomed(true)}
+                        hasPlacement={Boolean(course.value.placement)}
+                        onPlacement={startPlacement}
                     />
                 ) : !pValue ? (
                     <Onboarding
@@ -339,6 +357,8 @@ export function App() {
                         onAnswer={onAnswer}
                         onBack={() => setView('home')}
                     />
+                ) : view === 'tutor' ? (
+                    <TutorScreen />
                 ) : view === 'progress' ? (
                     <Progress
                         profile={pValue}
@@ -385,27 +405,27 @@ export function App() {
                         onBack={() => setView('home')}
                     />
                 ) : (
-                    <HomeView
+                    <HomeDash
                         profile={pValue}
                         srs={sValue}
                         stats={stValue}
+                        course={demo.on ? DEMO_COURSE : course.value}
                         session={(session || buildSession(pValue, sValue, stValue, new Date(), course.value)) as Session}
                         onStart={start}
-                        onProgress={() => setView('progress')}
                         onCourse={() => setView('course')}
-                        onSettings={() => setView('settings')}
+                        onReview={() => setView('review')}
+                        onProgress={() => setView('progress')}
                     />
                 )}
                 {navHere ? (
-                    <FloatingNav
+                    <TabBar
                         here={navHere}
-                        onStart={navHere === 'home' ? start : undefined}
-                        onGo={(place: NavPlace) => {
-                            if (navHere === place) {
+                        onGo={(tab: TabKey) => {
+                            if (navHere === tab) {
                                 window.scrollTo({ top: 0, behavior: 'smooth' });
                                 return;
                             }
-                            setView(navView[place]);
+                            setView(navView[tab]);
                         }}
                     />
                 ) : null}
