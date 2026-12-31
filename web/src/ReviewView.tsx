@@ -1,12 +1,13 @@
 /** Review: what is actually due today, named one by one, and one way to start.
  *  This is a real list from the spaced-repetition store, not a promise about it. */
-import React from 'react';
+import React, { useState } from 'react';
 import { PageBar } from './ui';
 import { sentenceById, wordById, SCENARIOS } from './content';
 import { dayKey } from './engine';
 import type { Srs, Stats } from './engine';
 import { ar, count } from './numbers';
 import { dateLabel, t } from './chrome';
+import { MatchGame } from './MatchGame';
 
 export function dueToday(srs: Srs, today: string): string[] {
     return Object.keys(srs)
@@ -16,6 +17,14 @@ export function dueToday(srs: Srs, today: string): string[] {
 
 export function ReviewView(props: { srs: Srs; stats: Stats; onStart: () => void }) {
     const today = dayKey();
+    // ?match=1 opens the game straight away, so a screenshot can prove it.
+    const [playing, setPlaying] = useState(() => {
+        try {
+            return new URLSearchParams(window.location.search).get('match') === '1';
+        } catch {
+            return false;
+        }
+    });
     const due = dueToday(props.srs, today);
     const words = due.filter((id) => wordById.has(id));
     const sentences = due.filter((id) => sentenceById.has(id));
@@ -27,6 +36,15 @@ export function ReviewView(props: { srs: Srs; stats: Stats; onStart: () => void 
     return (
         <div className="ls-screen p2-screen">
             <PageBar kicker={t('مراجعة', 'Review')} title={t('اللي مستحق النهاردة', 'Due today')} />
+
+            {playing ? (
+                <MatchGame ids={words} onDone={() => setPlaying(false)} />
+            ) : words.length >= 2 ? (
+                <button type="button" className="mm-match-open" onClick={() => setPlaying(true)}>
+                    <span className="mm-match-open-t">{t('لعبة التوصيل', 'Matching game')}</span>
+                    <span className="mm-match-open-m">{t('وصّل خمس كلمات بمعانيها، وكل توصيل صح بيكسبك نقاط.', 'Match five words to their meanings; every right pair earns points.')}</span>
+                </button>
+            ) : null}
 
             {due.length === 0 ? (
                 <div className="p2-sec">

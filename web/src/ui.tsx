@@ -632,9 +632,9 @@ export function PageBar(props: {
             ) : (
                 <span className="p2-head-gap" />
             )}
-            <div>
+            <div style={{ flex: 1, minWidth: 0, textAlign: 'start' }}>
                 {props.kicker ? <span className="p2-kicker">{props.kicker}</span> : null}
-                {props.title ? <h1 className="p2-head-title">{props.title}</h1> : null}
+                {props.title ? <h1 className="p2-head-title" style={{ textAlign: 'start' }}>{props.title}</h1> : null}
             </div>
             {props.right ? <span style={{ marginInlineStart: 'auto' }}>{props.right}</span> : null}
         </div>

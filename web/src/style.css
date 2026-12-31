@@ -1328,3 +1328,42 @@ html[data-theme="dark"] .p2-home-hero { border-color: rgba(255, 122, 53, 0.34); 
     .mmh-node-lbl { font-size: 10px; }
     .mmh { padding-inline: 14px; }
 }
+
+/* The matching game and the card that opens it. */
+.mm-match-open {
+    display: grid; gap: 3px; width: 100%; text-align: start; margin-top: 14px; padding: 16px;
+    background: linear-gradient(170deg, var(--mm-paper), var(--mm-teal-wash));
+    border: 2px solid rgba(14, 147, 132, 0.30); border-radius: 24px;
+    box-shadow: 0 4px 0 rgba(14, 147, 132, 0.18);
+}
+.mm-match-open-t { font: 900 18px/1.2 var(--font-ar); color: var(--ink); }
+.mm-match-open-m { font: 700 12.5px/1.45 var(--font-ar); color: var(--ink-2, #6b5445); }
+
+.mm-match { display: grid; gap: 14px; margin-top: 14px; }
+.mm-match-top { display: flex; align-items: center; gap: 10px; }
+.mm-match-title { display: block; font: 900 19px/1.2 var(--font-ar); color: var(--ink); }
+.mm-match-sub { display: block; font: 700 12.5px/1.4 var(--font-ar); color: var(--ink-2, #6b5445); }
+.mm-match-board { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mm-match-col { display: grid; gap: 10px; align-content: start; }
+.mm-match-cell {
+    min-height: 58px; padding: 10px 12px; border-radius: 18px; cursor: pointer;
+    border: 2px solid var(--line); background: var(--mm-paper); color: var(--ink);
+    font: 800 15px/1.3 var(--font-ar); box-shadow: 0 4px 0 var(--line-strong);
+    direction: ltr; text-align: center;
+}
+.mm-match-col:last-child .mm-match-cell { direction: rtl; }
+.mm-match-cell:active { transform: translateY(3px); box-shadow: 0 0 0 var(--line-strong); }
+.mm-match-picked { border-color: var(--mm-terra); box-shadow: 0 4px 0 rgba(241, 101, 31, 0.35); background: var(--mm-terra-wash); }
+.mm-match-done { background: var(--mm-teal-wash); border-color: rgba(14, 147, 132, 0.4); color: var(--mm-teal); opacity: 0.75; box-shadow: none; }
+.mm-match-wrong { border-color: var(--mm-red); background: var(--mm-red-wash); animation: mmShake 0.3s ease; }
+@keyframes mmShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.mm-match-lead { font: 700 12.5px/1.45 var(--font-ar); color: var(--ink-2, #6b5445); text-align: center; }
+.mm-match-cta {
+    height: 54px; border: 0; border-radius: 20px; background: var(--mm-terra); color: #fff;
+    font: 900 17px/1 var(--font-ar); box-shadow: 0 4px 0 var(--mm-terra-dark);
+}
+/* Page titles start at the edge, like the home and the ladder. */
+.p2-head > div { text-align: start; flex: 1; }
+.p2-head-title, .p2-kicker { text-align: start; }
+.p2-head > div { text-align: start !important; flex: 1; }
+.p2-head-title, .p2-kicker { text-align: start !important; }
