@@ -13,6 +13,7 @@ import {
     drillsPhrase,
     lessonsPhrase,
     levelTest,
+    passesTest,
     placementScore,
     placementTest,
     placedPast,
@@ -30,6 +31,8 @@ import { orderedUnits, unitOpen, gateId, gatePassed, previousUnit, unitIndex, un
 import { SpeakingPractice, Fluency } from './Chapter';
 import { GrammarView } from './GrammarView';
 import { LadderView } from './LadderView';
+import { ScoreRing, TestIntro, TestResult } from './LevelTest';
+import { Mascot } from './mishmish';
 import { ChapterView } from './ChapterView';
 import { grammarForUnit } from './grammar';
 import type { GrammarPoint } from './grammar';
@@ -40,7 +43,6 @@ import { Btn, Icon, Ring, Wordmark } from './ui';
 import { ar } from './numbers';
 
 const WEEK_GOAL = 5;
-const PASS = 0.8;
 
 type Run = {
     kind: 'lesson' | 'unit' | 'level' | 'placement';
@@ -84,6 +86,9 @@ export function Course(props: {
     onAnswer: (itemId: string, correct: boolean, kind?: string) => void;
     onSeen?: (itemId: string, kind?: string) => void;
     onBack: () => void;
+    /** Design harness only: open the test's front door, or its ending, with sample numbers. */
+    demoIntro?: 'level' | 'placement';
+    demoResult?: { kind: 'level' | 'placement'; correct: number; answered: number; level?: Cefr; placed?: Cefr };
 }) {
     const [run, setRun] = useState<Run | null>(null);
     const [result, setResult] = useState<{ run: Run; correct: number; answered: number; placed?: Cefr | null } | null>(null);
@@ -104,6 +109,7 @@ export function Course(props: {
     const [flu, setFlu] = useState<CourseUnit | null>(null);
     const [blocked, setBlocked] = useState<string | null>(null);
     const [lvl, setLvl] = useState<Cefr | null>(null);
+    const [intro, setIntro] = useState<{ kind: 'level' | 'placement'; level?: Cefr } | null>(props.demoIntro ? { kind: props.demoIntro, level: 'A1' } : null);
 
     const state = props.course;
     const here = currentLevel(state);
@@ -141,14 +147,14 @@ export function Course(props: {
         if (run.kind === 'lesson' && run.lessonId) {
             props.setCourse({ ...state, lessons: { ...(state.lessons || {}), [run.lessonId]: at } });
         }
-        if (run.kind === 'unit' && run.unitId && accuracy >= PASS) {
+        if (run.kind === 'unit' && run.unitId && passesTest(outcome.correct, outcome.answered)) {
             props.setCourse({
                 ...state,
                 units: { ...state.units, [run.unitId]: { score: Math.round(accuracy * 100), at } },
                 checkpoints: { ...(state.checkpoints || {}), [gateId(run.unitId)]: { score: Math.round(accuracy * 100), at } },
             });
         }
-        if (run.kind === 'level' && run.level && accuracy >= PASS) {
+        if (run.kind === 'level' && run.level && passesTest(outcome.correct, outcome.answered)) {
             props.setCourse({ ...state, certs: { ...state.certs, [run.level]: { score: Math.round(accuracy * 100), at } } });
         }
         let placedHere: Cefr | null = null;
@@ -316,50 +322,57 @@ export function Course(props: {
         );
     }
 
+    if (intro && !run) {
+        const questions = intro.kind === 'level' && intro.level ? levelTest(intro.level).length : placementTest().length;
+        return (
+            <TestIntro
+                kind={intro.kind}
+                level={intro.level}
+                questions={questions}
+                minutes={Math.max(2, Math.round(questions * 0.4))}
+                onBack={() => setIntro(null)}
+                onStart={() => {
+                    const which = intro;
+                    setIntro(null);
+                    if (which.kind === 'level' && which.level) startLevelTest(which.level);
+                    else startPlacement();
+                }}
+            />
+        );
+    }
+
+    if (props.demoResult) {
+        return (
+            <TestResult
+                kind={props.demoResult.kind}
+                correct={props.demoResult.correct}
+                answered={props.demoResult.answered}
+                pass={passesTest(props.demoResult.correct, props.demoResult.answered)}
+                level={props.demoResult.level || 'A1'}
+                placed={props.demoResult.placed}
+                onDone={() => props.onBack()}
+            />
+        );
+    }
+
     if (run && result) {
         const accuracy = result.answered > 0 ? result.correct / result.answered : 0;
-        const pass = accuracy >= PASS;
-        const placed = run.kind === 'placement' ? result.placed || 'A1' : null;
         return (
-            <div className="ls-screen p2-screen">
-                <div className="p2-res-hero">
-                    <div className={`p2-check-badge ${pass || run.kind === 'placement' ? 'p2-check-ok' : 'p2-check-no'}`}>
-                        <Icon name={pass || run.kind === 'placement' ? 'check' : 'close'} size={24} />
-                    </div>
-                    <div className="p2-res-title">
-                        {run.kind === 'placement' ? t(`مستواك ${placed}`, `Your level ${placed}`) : pass ? t('نجحت', 'You passed') : t('محتاج تمرين تاني', 'More practice first')}
-                    </div>
-                    <p className="p2-res-sub">
-                        {t(`${ar(result.correct)} من ${ar(result.answered)}`, `${result.correct} of ${result.answered}`)}
-                        {run.kind === 'placement'
-                            ? t(` — الخطة بتبدأ من ${placed}، وأول جلسة من أول فصل فيه.`, ` — the plan starts at ${placed}, and your first session comes from the first chapter there.`)
-                            : pass
-                              ? run.kind === 'unit'
-                                  ? t(' الوحدة اتقفلت، واللي بعدها مفتوح.', ' The unit is closed, and the next one is open.')
-                                  : run.kind === 'level'
-                                    ? t(' شهادتك جاهزة في المنهج.', ' Your certificate is ready in the course.')
-                                    : t(' الدرس خلص.', ' The lesson is done.')
-                              : t(` لازم ${ar(Math.round(PASS * 100))}٪ عشان تعدي. اللي غلطت فيه هيرجعلك في الجلسة الجاية.`, ` You need ${Math.round(PASS * 100)}% to pass. What you missed comes back in the next session.`)}
-                    </p>
-                </div>
-                <button type="button" className="p2-cta" onClick={() => { setResult(null); setRun(null); }}>
-                    {t('تمام', 'Done')}
-                </button>
-                {!pass && run.kind !== 'placement' ? (
-                    <button
-                        type="button"
-                        className="p2-link"
-                        onClick={() => {
-                            const again = run;
-                            setResult(null);
-                            setRun(null);
-                            setTimeout(() => setRun(again), 0);
-                        }}
-                    >
-                        {t('جرّب تاني', 'Try again')}
-                    </button>
-                ) : null}
-            </div>
+            <TestResult
+                kind={run.kind}
+                correct={result.correct}
+                answered={result.answered}
+                pass={passesTest(correct, answered)}
+                level={run.level}
+                placed={run.kind === 'placement' ? result.placed || 'A1' : undefined}
+                onDone={() => { setResult(null); setRun(null); }}
+                onRetry={() => {
+                    const again = run;
+                    setResult(null);
+                    setRun(null);
+                    setTimeout(() => setRun(again), 0);
+                }}
+            />
         );
     }
 
@@ -497,8 +510,8 @@ export function Course(props: {
             level={showLevel}
             onLevel={(l) => setLvl(l)}
             onOpen={(id) => setOpenUnit(id)}
-            onLevelTest={() => startLevelTest(showLevel)}
-            onPlacement={() => startPlacement()}
+            onLevelTest={() => setIntro({ kind: 'level', level: showLevel })}
+            onPlacement={() => setIntro({ kind: 'placement' })}
             certScore={((state.certs || {})[showLevel] || {}).score ?? null}
             onBack={props.onBack}
         />

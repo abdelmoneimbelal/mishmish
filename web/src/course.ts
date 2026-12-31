@@ -381,6 +381,14 @@ export function levelTest(level: Cefr, seed: number = Date.now()): string[] {
     return sample(levelItems(level), Math.min(16, levelItems(level).length), seed);
 }
 
+/** A level test or a unit test is cleared at four fifths right. One rule, in one place. */
+export const TEST_PASS = 0.8;
+
+export function passesTest(correct: number, answered: number): boolean {
+    if (answered <= 0) return false;
+    return correct / answered >= TEST_PASS;
+}
+
 export const CEFR_ORDER: Cefr[] = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
 /** How many items the placement asks at each level. The same count everywhere,

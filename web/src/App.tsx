@@ -9,6 +9,7 @@ import type { OnboardingDraft } from './OnboardingView';
 import type { Profile, Session, Srs, Stats } from './engine';
 import type { Level, Purpose } from './content';
 import { DEMO_VIEW } from './demo';
+import { DEV_HARNESS } from './dev';
 import { Home } from './Home';
 import { Onboarding } from './Onboarding';
 import { PlanView } from './PlanView';
@@ -45,7 +46,8 @@ type Outcome = {
 const LEVEL_FOR_CEFR: Record<string, Level> = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 4, C2: 4 };
 
 function demoParams(): { view: View; on: boolean } {
-    const allowed: View[] = ['plan', 'home', 'session', 'result', 'progress', 'course', 'review', 'settings', 'account'];
+    if (!DEV_HARNESS) return { view: 'home', on: false };
+    const allowed: View[] = ['plan', 'home', 'session', 'result', 'progress', 'course', 'review', 'settings', 'account', 'test', 'testresult'];
     let v: string | null = DEMO_VIEW;
     if (!v && typeof window !== 'undefined' && window.location && window.location.search) {
         v = new URLSearchParams(window.location.search).get('demo');
@@ -320,11 +322,13 @@ export function App() {
                         onDone={() => setView('home')}
                         onCourse={() => setView('course')}
                     />
-                ) : view === 'course' && pValue ? (
+                ) : (view === 'course' || view === 'test' || view === 'testresult') && pValue ? (
                     <Course
                         profile={pValue}
                         srs={sValue}
                         stats={stValue}
+                        demoIntro={demo.view === 'test' ? 'level' : undefined}
+                        demoResult={demo.view === 'testresult' ? { kind: 'level', correct: 13, answered: 16, level: 'A1' } : undefined}
                         course={demo.on ? DEMO_COURSE : course.value}
                         setCourse={(next) => {
                             if (!demo.on) course.set(next);
