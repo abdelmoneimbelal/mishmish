@@ -1451,3 +1451,11 @@ html[data-theme="dark"] .mm-match-open { background: linear-gradient(170deg, var
 /* Page titles: the screens centre their column, which drags the head with it. */
 .ls-screen, .p2-screen { align-items: stretch; text-align: start; }
 .p2-head { align-items: flex-start; text-align: start; }
+
+/* ── 3.1: عنوان الصفحة كان بيتزح ٤٨px جوه ────────────────────────────────
+   PageBar بيرسم span فاضي بدل زرار الرجوع. في RTL السبان ده بيقعد في أول
+   السطر (يمين) فبيدفع العنوان والكيكر ٣٦px + الجاب بعيد عن حرف الكارت.
+   الحل: الفلتر يتنقل لآخر السطر، والقلم يفضل في أول السطر. */
+.p2-head-gap { order: 2; margin-inline-start: 0; }
+.p2-head > div { order: 1; }
+html[dir="ltr"] .p2-head-gap, [dir="ltr"] .p2-head-gap { order: 0; }
