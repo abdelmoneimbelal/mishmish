@@ -45,7 +45,7 @@ type Outcome = {
 const LEVEL_FOR_CEFR: Record<string, Level> = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 4, C2: 4 };
 
 function demoParams(): { view: View; on: boolean } {
-    const allowed: View[] = ['plan', 'home', 'session', 'result', 'progress', 'course'];
+    const allowed: View[] = ['plan', 'home', 'session', 'result', 'progress', 'course', 'review', 'settings', 'account'];
     let v: string | null = DEMO_VIEW;
     if (!v && typeof window !== 'undefined' && window.location && window.location.search) {
         v = new URLSearchParams(window.location.search).get('demo');

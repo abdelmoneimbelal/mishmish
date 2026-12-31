@@ -1307,3 +1307,24 @@ html[data-theme="dark"] .p2-home-hero { border-color: rgba(255, 122, 53, 0.34); 
 .ls-hero-sub, .ls-lead { font: 700 13px/1.6 var(--font-ar); color: var(--ink-2, #6b5445); }
 .ls-streak { font: 800 13px/1 var(--font-ar); }
 .ls-streak-dot { width: 8px; height: 8px; background: var(--mm-terra); }
+
+/* Final pass: the three numbers as cards, a page head that starts at the edge,
+   and the week path breathing at 360dp. */
+.ls-result-stats { display: flex; gap: 10px; border-top: 0; }
+.ls-result-stats > * {
+    flex: 1; display: grid; gap: 3px; justify-items: center; padding: 14px 8px;
+    background: var(--mm-paper); border: 2px solid var(--line); border-radius: 20px;
+    box-shadow: 0 4px 0 var(--line-strong); border-top: 2px solid var(--line);
+}
+.ls-result-stats > * > *:first-child { font: 900 26px/1.1 var(--font-ar); color: var(--mm-terra); }
+.ls-result-stats > * > *:last-child { font: 700 12px/1.3 var(--font-ar); color: var(--ink-2, #6b5445); }
+.p2-head { align-items: flex-start; }
+.p2-head-title { text-align: start; font: 900 25px/1.25 var(--font-ar); letter-spacing: 0; }
+.p2-kicker { text-align: start; }
+.mmh-nodes { padding-inline: 4px; }
+@media (max-width: 370px) {
+    .mmh-node { width: 40px; height: 40px; }
+    .mmh-node-today { width: 46px; height: 46px; }
+    .mmh-node-lbl { font-size: 10px; }
+    .mmh { padding-inline: 14px; }
+}
