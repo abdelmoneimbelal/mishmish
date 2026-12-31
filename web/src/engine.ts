@@ -525,6 +525,14 @@ export function quizSteps(ids: string[]): Step[] {
     return steps;
 }
 
+/** A sentence built from word chips: the words keep their spaces, the punctuation sits against the word it follows. */
+export function joinChips(tokens: string[]): string {
+    return tokens
+        .join(' ')
+        .replace(/\s+([.,!?;:])/g, '$1')
+        .trim();
+}
+
 export function quizSession(ids: string[], theme: Scenario): Session {
     return { mode: 'extra', theme, steps: quizSteps(ids) };
 }

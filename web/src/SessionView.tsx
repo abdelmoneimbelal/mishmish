@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ar } from './numbers';
 import { SCENARIOS, wordById } from './content';
-import { arabicOf, exampleArabicOf, exampleOf, englishOf, isWordId } from './engine';
+import { arabicOf, exampleArabicOf, exampleOf, englishOf, isWordId, joinChips } from './engine';
 import { speak, speechReady } from './speech';
 import type { Session, Step } from './engine';
 import { AudioRow, Btn, Icon, Recorder, Segments, SpeechCheck } from './ui';
@@ -85,7 +85,7 @@ export function SessionView(props: {
     };
 
     const checkBuild = () => {
-        const answer = built.map((i) => step.options[i]).join(' ');
+        const answer = joinChips(built.map((i) => step.options[i]));
         const right = answer.trim() === step.answer.trim();
         setPicked(answer);
         setTally((t) => ({ n: t.n + 1, c: t.c + (right ? 1 : 0) }));

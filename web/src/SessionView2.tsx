@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { SCENARIOS, wordById } from './content';
-import { arabicOf, exampleArabicOf, exampleOf, englishOf, isWordId } from './engine';
+import { arabicOf, exampleArabicOf, exampleOf, englishOf, isWordId, joinChips } from './engine';
 import type { Session, Step } from './engine';
 import { autoReads } from './audio';
 import { speak, speechReady } from './speech';
@@ -113,7 +113,7 @@ export function SessionView2(props: {
         react(right);
     };
     const checkBuild = () => {
-        const answer = built.map((i) => step.options[i]).join(' ');
+        const answer = joinChips(built.map((i) => step.options[i]));
         const right = answer.trim() === step.answer.trim();
         log.current.push({ item: step.item.id, correct: right });
         setPicked(answer);

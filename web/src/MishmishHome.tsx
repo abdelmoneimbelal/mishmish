@@ -80,7 +80,9 @@ export function MishmishHome(props: {
             <div className="mmh-path">
                 <div className="mmh-path-top">
                     <span className="mmh-path-k">{t('مسار الأسبوع', "This week's path")}</span>
-                    <span className="mmh-path-n">{t(`${ar(days)} يوم هدف`, `${days} goal days`)}</span>
+                    <span className="mmh-path-n">
+                        {t('أيام الهدف', 'goal days')} <b>{ar(days)}</b>
+                    </span>
                 </div>
                 <div className="mmh-nodes">
                     {path.map((d) => (
