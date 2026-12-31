@@ -160,16 +160,18 @@ function splitUnit(u: CourseUnit): CourseUnit[] {
         const items = slice.flatMap((l) => l.items);
         // each part shows something it actually contains, not the whole chapter's promise
         const sample = SENTENCES.find((x) => items.includes(x.id));
-        const sampleWords = WORDS.filter((x) => items.includes(x.id))
-            .slice(0, 2)
-            .map((x) => x.w);
+        // كلمة واحدة نضيفة، مش عبارة ولا جملة: العربي في النص ما ينفعش يبقى فيه
+        // «effect. enormous» من غير أقواس. لو مفيش كلمة مفردة ناخد اللي عندنا.
+        const picked = WORDS.filter((x) => items.includes(x.id)).map((x) => x.w);
+        const single = picked.filter((w) => /^[A-Za-z][A-Za-z'-]*$/.test(w));
+        const sampleWords = (single.length ? single : picked).slice(0, 2);
         out.push({
             ...u,
             id,
             canDo: sample
                 ? `تقول جمل زي «${sample.ar}»`
                 : sampleWords.length
-                    ? `كلمات زي ${sampleWords.join('، ')}`
+                    ? `كلمات زي ${sampleWords.map((w) => `«${w}»`).join(' و')}`
                     : u.canDo,
             title: `${u.title} · الجزء ${ar(p + 1)} من ${ar(parts)}`,
             titleEn: `${u.titleEn} · part ${p + 1} of ${parts}`,

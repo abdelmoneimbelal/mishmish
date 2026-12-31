@@ -1459,3 +1459,23 @@ html[data-theme="dark"] .mm-match-open { background: linear-gradient(170deg, var
 .p2-head-gap { order: 2; margin-inline-start: 0; }
 .p2-head > div { order: 1; }
 html[dir="ltr"] .p2-head-gap, [dir="ltr"] .p2-head-gap { order: 0; }
+
+/* ── 3.2: ثلاثة حاجات من فريمات الدارك ─────────────────────────────────────
+   ١) الحلقة كانت بتقعد في صف «مستواك» من غير أي كلمة، فالرقم جواها اتقرا
+      كمستوى وهو أصلًا نقاط النهاردة. بقى ليها كابشن واضح.
+   ٢) مسار الأسبوع: ٧ دواير ٤٤px = ٣٠٨px جوه كارت عرضه الداخلي ٣٠٦px عند ٣٩٠
+      (و٢٧٦ عند ٣٦٠)، فالدائرة الأولى كانت بتطلع برة حد الكارت. */
+.mmh-goal-cap {
+    margin-inline-start: auto; margin-inline-end: 8px;
+    font: 700 11px/1.3 var(--font-ar); color: var(--ink-3, #9a8270);
+    letter-spacing: 0; text-align: end;
+}
+.mmh-nodes { gap: 0; }
+.mmh-node-wrap { flex: 1 1 0; min-width: 0; }
+.mmh-node { width: 40px; height: 40px; }
+.mmh-node-today { width: 46px; height: 46px; margin-top: -3px; }
+@media (max-width: 370px) {
+    .mmh-node { width: 36px; height: 36px; }
+    .mmh-node-today { width: 42px; height: 42px; }
+    .mmh-node-lbl { font-size: 9.5px; }
+}

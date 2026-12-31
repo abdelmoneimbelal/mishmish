@@ -67,6 +67,9 @@ export function MishmishHome(props: {
             <div className="mmh-level">
                 <div className="mmh-level-top">
                     <span className="mmh-level-k">{t('مستواك', 'Your level')}</span>
+                    <span className="mmh-goal-cap">
+                        {t(`هدف النهاردة ${ar(game.todayXp)} من ${ar(game.goal)}`, `${game.todayXp} of ${game.goal} today`)}
+                    </span>
                     <GoalRing today={game.todayXp} goal={game.goal} size={54} />
                 </div>
                 <LevelBar xp={game.xp} />
