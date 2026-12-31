@@ -18,7 +18,9 @@ export function PlanView(props: {
 }) {
     const purpose = purposeOf(props.profile.purpose);
     const topics = planTopics(props.profile);
-    const minutes = props.profile.minutes || 10;
+    // A profile saved before the minutes question existed has no number: the plan
+    // still promises a session, so it falls back to ten rather than «٠ دقايق».
+    const minutes = Number(props.profile.minutes) > 0 ? Number(props.profile.minutes) : 10;
     const level = cefrOfLevel(props.profile.level);
     const first = COURSE.filter((u) => u.level === level).slice(0, 3);
 

@@ -1383,3 +1383,71 @@ html[data-theme="dark"] .p2-home-hero { border-color: rgba(255, 122, 53, 0.34); 
 /* The page head: the title sits at the start edge, never floating in the middle. */
 .p2-head { justify-content: flex-start; }
 .p2-head > div { margin-inline-end: auto; }
+
+/* ── Dark, done properly ───────────────────────────────────────────────────
+   The phone's own dark setting is the common case (the app follows the phone by
+   default), so the palette has to switch there too, not only under an explicit
+   data-theme. Cards take the dark paper: never white on black. */
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) {
+        --paper: #161311;
+        --ink: #f8ece0;
+        --ink-2: #cbb6a5;
+        --ink-3: #9a8270;
+        --line: rgba(248, 236, 224, 0.12);
+        --line-strong: rgba(248, 236, 224, 0.22);
+        --clay: #ff9a63;
+        --green: #4fc3b3;
+        --saffron: #ff9a63;
+        --gold: #ffcf6b;
+        --sunken: #221c18;
+        --hero-a: #161311;
+        --hero-b: #221a14;
+        --mm-terra: #ff7a35;
+        --mm-terra-dark: #ff9a63;
+        --mm-terra-wash: #3a2317;
+        --mm-teal: #2fbfae;
+        --mm-teal-wash: #10312d;
+        --mm-gold: #f7b32b;
+        --mm-gold-wash: #362a12;
+        --mm-red: #ff6b5a;
+        --mm-red-wash: #3a1c18;
+        --mm-ring-bg: #2a231e;
+        --mm-paper: #1d1815;
+        color-scheme: dark;
+    }
+    html:not([data-theme="light"]) body { background: var(--paper); color: var(--ink); }
+    html:not([data-theme="light"]) .p2-home-hero,
+    html:not([data-theme="light"]) .mmh-today,
+    html:not([data-theme="light"]) .p2-next,
+    html:not([data-theme="light"]) .p2-acct-top,
+    html:not([data-theme="light"]) .mm-match-open {
+        background: linear-gradient(170deg, var(--mm-paper), var(--mm-terra-wash));
+    }
+    html:not([data-theme="light"]) .mm-match-cell,
+    html:not([data-theme="light"]) .p2-onb-opts > *,
+    html:not([data-theme="light"]) .ls-list > *,
+    html:not([data-theme="light"]) .p2-chap,
+    html:not([data-theme="light"]) .p2-row,
+    html:not([data-theme="light"]) .p2-lesson-body,
+    html:not([data-theme="light"]) .ls-result-stats > *,
+    html:not([data-theme="light"]) .p2-cal-cell { background: var(--mm-paper); color: var(--ink); }
+}
+
+/* The same surfaces under an explicit dark choice. */
+html[data-theme="dark"] .mm-match-cell,
+html[data-theme="dark"] .p2-onb-opts > *,
+html[data-theme="dark"] .ls-list > *,
+html[data-theme="dark"] .p2-chap,
+html[data-theme="dark"] .p2-row,
+html[data-theme="dark"] .p2-lesson-body,
+html[data-theme="dark"] .ls-result-stats > * { background: var(--mm-paper); color: var(--ink); }
+html[data-theme="dark"] .mmh-today,
+html[data-theme="dark"] .p2-home-hero,
+html[data-theme="dark"] .p2-next,
+html[data-theme="dark"] .p2-acct-top,
+html[data-theme="dark"] .mm-match-open { background: linear-gradient(170deg, var(--mm-paper), var(--mm-terra-wash)); }
+
+/* Page titles: the screens centre their column, which drags the head with it. */
+.ls-screen, .p2-screen { align-items: stretch; text-align: start; }
+.p2-head { align-items: flex-start; text-align: start; }
