@@ -1479,3 +1479,14 @@ html[dir="ltr"] .p2-head-gap, [dir="ltr"] .p2-head-gap { order: 0; }
     .mmh-node-today { width: 42px; height: 42px; }
     .mmh-node-lbl { font-size: 9.5px; }
 }
+
+/* ── 3.3: أسماء الأيام تحت الدواير ─────────────────────────────────────────
+   الدواير صغرت والأسماء فضلت ١١px، فبقى «أربع تلات اتنين» لازقين في بعض.
+   خط أصغر + من غير تباعد + مساحة كل دايرة محسوبة، ولسه ٧ في السطر. */
+.mmh-node-lbl {
+    font: 700 9.5px/1.1 var(--font-ar); letter-spacing: 0;
+    white-space: nowrap; max-width: 100%;
+}
+@media (max-width: 370px) {
+    .mmh-node-lbl { font-size: 9px; }
+}

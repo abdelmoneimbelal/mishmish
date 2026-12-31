@@ -276,7 +276,9 @@ export function LevelBar(props: { xp: number }) {
         <div className="mm-level">
             <div className="mm-level-top">
                 <span className="mm-level-num">{t(`مستوى ${ar(l.level)}`, `Level ${l.level}`)}</span>
-                <span className="mm-level-xp">{t(`${ar(l.into)} / ${ar(l.need)} XP`, `${l.into} / ${l.need} XP`)}</span>
+                {/* الشرطة المائلة في RTL كانت بتقلب الترتيب، فاللي على الشاشة
+                    يتقرا ١٨٠/١٠٠٠ وهو أصلًا ١٠٠ من ١٨٠. كلام بدل الرمز. */}
+                <span className="mm-level-xp">{t(`${ar(l.into)} من ${ar(l.need)} نقطة`, `${l.into} of ${l.need} XP`)}</span>
             </div>
             <div className="mm-level-track">
                 <i style={{ width: `${pct * 100}%` }} />

@@ -47,6 +47,8 @@ export function MishmishHome(props: {
           : t('يلا نخلّص النهاردة.', "Let's finish today.");
 
     // The path: the week's own rhythm, drawn as steps rather than a bar chart.
+    // أسماء الأيام بالكامل مش بتقعد تحت دايرة ٤٠px: «اتنين» و«خميس» كانوا
+    // بيتلاقوا مع اللي جنبهم. الشكل القصير المصري بيدخل في المسافة.
     const path = weekOrder(week).map((d) => ({ key: d.key, done: d.done, today: d.isToday, label: dayShort(d.label) }));
 
     return (
