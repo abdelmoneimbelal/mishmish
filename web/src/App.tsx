@@ -28,6 +28,11 @@ import { Splash } from './ds/ui';
 import { HomeDash } from './screens/HomeDash';
 import { TutorScreen } from './screens/Tutor';
 import { Welcome } from './screens/Welcome';
+import { AuthScreens } from './screens/AuthScreens';
+import { OnboardingFlow } from './screens/OnboardingFlow';
+import type { OnboardingDraft } from './screens/OnboardingFlow';
+import { authConfigured } from './auth/config';
+import { restoreSession, saveProfile, signOut, useAuthState } from './auth/client';
 import { ReviewView, dueToday } from './ReviewView';
 import { AccountView } from './AccountView';
 import type { NavPlace } from './Nav';
@@ -127,6 +132,34 @@ export function App() {
 
     const demo = demoParams();
     const saved = migrate(profile.value);
+    const auth = useAuthState();
+
+    // A signed-in learner whose server profile is complete does not answer the local
+    // questions again: their profile becomes the plan, and the app opens on Today.
+    const bridgeProfile = React.useCallback(() => {
+        const map: Record<string, Purpose> = { work: 'work', travel: 'travel', study: 'study', interviews: 'interviews', daily: 'general', media: 'general' };
+        profile.set({
+            level: 1,
+            purpose: map[auth.user.learningGoals[0]] || 'general',
+            time: 'evening',
+            minutes: auth.user.dailyTargetMinutes || 10,
+            startedOn: dayKey(),
+        });
+        try {
+            window.localStorage.removeItem('mishmish:onboarding.draft.v1');
+        } catch {
+            /* nothing to clear */
+        }
+        setWelcomed(true);
+        setView('home');
+    }, [auth]);
+
+    React.useEffect(() => {
+        if (auth.kind !== 'signedIn' || !auth.user.onboardingCompleted) return;
+        if (saved) return;
+        bridgeProfile();
+    }, [auth.kind, saved, bridgeProfile]);
+
     const pValue: Profile | null = demo.on ? DEMO_PROFILE : saved;
     const sValue: Srs = demo.on ? DEMO_SRS : srs.value;
     const stValue: Stats = demo.on ? demoStats() : stats.value;
@@ -138,6 +171,26 @@ export function App() {
         const id = window.setTimeout(() => setBooted(true), 900);
         return () => window.clearTimeout(id);
     }, []);
+    React.useEffect(() => {
+        void restoreSession();
+    }, []);
+    const [onbDraft, setOnbDraft] = useState<OnboardingDraft>(() => {
+        try {
+            const raw = window.localStorage.getItem('mishmish:onboarding.draft.v1');
+            if (raw) return JSON.parse(raw) as OnboardingDraft;
+        } catch {
+            /* fall through to the default */
+        }
+        return { step: 0, interfaceLanguage: 'ar', learningGoals: [], dailyTargetMinutes: 10, experience: null };
+    });
+    const keepDraft = (next: OnboardingDraft) => {
+        setOnbDraft(next);
+        try {
+            window.localStorage.setItem('mishmish:onboarding.draft.v1', JSON.stringify(next));
+        } catch {
+            /* the draft simply will not resume */
+        }
+    };
     const [editing, setEditing] = useState(false);
     const [fresh, setFresh] = useState(false);
     const [session, setSession] = useState<Session | null>(null);
@@ -255,6 +308,44 @@ export function App() {
     const navHere: TabKey | null =
         view === 'home' ? 'home' : view === 'course' ? 'learn' : view === 'tutor' ? 'tutor' : view === 'progress' ? 'progress' : view === 'account' ? 'profile' : null;
     const navView: Record<TabKey, View> = { home: 'home', learn: 'course', tutor: 'tutor', progress: 'progress', profile: 'account' };
+
+    if (authConfigured()) {
+        if (auth.kind === 'checking') {
+            return (
+                <FileCard lang={currentLang()} dir={currentLang() === 'en' ? 'ltr' : 'rtl'}>
+                    <div className="ls-app ds-app">
+                        <Splash name="مشمش" sub="إنجليزي كل يوم" />
+                    </div>
+                </FileCard>
+            );
+        }
+        if (auth.kind === 'signedOut') {
+            return (
+                <FileCard lang={currentLang()} dir={currentLang() === 'en' ? 'ltr' : 'rtl'}>
+                    <div className="ls-app ds-app">
+                        <AuthScreens onSignedIn={() => undefined} />
+                    </div>
+                </FileCard>
+            );
+        }
+        if (auth.kind === 'signedIn' && !auth.user.onboardingCompleted) {
+            return (
+                <FileCard lang={currentLang()} dir={currentLang() === 'en' ? 'ltr' : 'rtl'}>
+                    <div className="ls-app ds-app">
+                        <OnboardingFlow
+                            user={auth.user}
+                            draft={onbDraft}
+                            onDraft={keepDraft}
+                            onSave={async (patch) => {
+                                await saveProfile(patch);
+                            }}
+                            onDone={bridgeProfile}
+                        />
+                    </div>
+                </FileCard>
+            );
+        }
+    }
 
     return (
         <FileCard
@@ -403,6 +494,7 @@ export function App() {
                         onCourse={() => setView('course')}
                         onResetLevel={(level) => course.set(resetLevel(course.value, level))}
                         onBack={() => setView('home')}
+                        onSignOut={authConfigured() ? () => void signOut() : undefined}
                     />
                 ) : (
                     <HomeDash

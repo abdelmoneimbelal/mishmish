@@ -95,6 +95,7 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new BackupBridge(), "AndroidBackup");
         web.addJavascriptInterface(new ChromeBridge(), "AndroidChrome");
         web.addJavascriptInterface(new ReminderBridge(), "AndroidReminder");
+        web.addJavascriptInterface(new SecureBridge(), "MishmishSecure");
         ensureChannel(this);
         // a reminder survives the app being closed; re-arm it whenever the app opens too
         if (reminderEnabled(this)) scheduleReminder(this);
@@ -264,6 +265,73 @@ public class MainActivity extends Activity {
        takes it with it. Save writes the four keys to a file the learner picks;
        load reads that file back. Both go through the system document picker so
        the file leaves the app's private folder. */
+
+    /**
+     * Token storage backed by the Android keystore. The key is generated inside the
+     * keystore and never leaves it; only the encrypted blob is written to prefs, so a
+     * token lifted off the filesystem is useless without the device key.
+     */
+    private class SecureBridge {
+        private static final String PREF = "mishmish_secure";
+        private static final String ALIAS = "mishmish_tokens_v1";
+
+        private javax.crypto.SecretKey key() throws Exception {
+            java.security.KeyStore ks = java.security.KeyStore.getInstance("AndroidKeyStore");
+            ks.load(null);
+            if (ks.containsAlias(ALIAS)) {
+                return ((java.security.KeyStore.SecretKeyEntry) ks.getEntry(ALIAS, null)).getSecretKey();
+            }
+            javax.crypto.KeyGenerator gen = javax.crypto.KeyGenerator.getInstance("AES", "AndroidKeyStore");
+            gen.init(new android.security.keystore.KeyGenParameterSpec.Builder(ALIAS, android.security.keystore.KeyProperties.PURPOSE_ENCRYPT | android.security.keystore.KeyProperties.PURPOSE_DECRYPT)
+                    .setBlockModes(android.security.keystore.KeyProperties.BLOCK_MODE_GCM)
+                    .setEncryptionPaddings(android.security.keystore.KeyProperties.ENCRYPTION_PADDING_NONE)
+                    .setKeySize(256)
+                    .build());
+            return gen.generateKey();
+        }
+
+        @JavascriptInterface
+        public String get(String name) {
+            try {
+                SharedPreferences prefs = getSharedPreferences(PREF, MODE_PRIVATE);
+                String stored = prefs.getString(name, null);
+                if (stored == null) return null;
+                byte[] all = Base64.decode(stored, Base64.NO_WRAP);
+                byte[] iv = new byte[12];
+                byte[] body = new byte[all.length - 12];
+                System.arraycopy(all, 0, iv, 0, 12);
+                System.arraycopy(all, 12, body, 0, body.length);
+                javax.crypto.Cipher cipher = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding");
+                cipher.init(javax.crypto.Cipher.DECRYPT_MODE, key(), new javax.crypto.spec.GCMParameterSpec(128, iv));
+                return new String(cipher.doFinal(body), "UTF-8");
+            } catch (Exception e) {
+                return null;
+            }
+        }
+
+        @JavascriptInterface
+        public boolean set(String name, String value) {
+            try {
+                javax.crypto.Cipher cipher = javax.crypto.Cipher.getInstance("AES/GCM/NoPadding");
+                cipher.init(javax.crypto.Cipher.ENCRYPT_MODE, key());
+                byte[] body = cipher.doFinal(value.getBytes("UTF-8"));
+                byte[] iv = cipher.getIV();
+                byte[] all = new byte[iv.length + body.length];
+                System.arraycopy(iv, 0, all, 0, iv.length);
+                System.arraycopy(body, 0, all, iv.length, body.length);
+                getSharedPreferences(PREF, MODE_PRIVATE).edit().putString(name, Base64.encodeToString(all, Base64.NO_WRAP)).apply();
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        @JavascriptInterface
+        public boolean remove(String name) {
+            getSharedPreferences(PREF, MODE_PRIVATE).edit().remove(name).apply();
+            return true;
+        }
+    }
 
     private class BackupBridge {
         @JavascriptInterface

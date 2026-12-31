@@ -44,6 +44,7 @@ export function SettingsView(props: {
     onCourse: () => void;
     onResetLevel?: (level: Cefr) => void;
     onBack: () => void;
+    onSignOut?: () => void;
 }) {
     useLang();
     const [theme, setTheme] = useState<Theme>(() => loadTheme());
@@ -252,6 +253,21 @@ export function SettingsView(props: {
                 </p>
                 <p className="p2-plan-note" style={{ marginTop: 6 }}>{t(`الإصدار ${appVersion()}`, `Version ${appVersion()}`)}</p>
             </div>
+
+            {props.onSignOut ? (
+                <div className="p2-sec">
+                    <div className="p2-sec-head">
+                        <h2 className="p2-sec-title">{t('الحساب', 'Account')}</h2>
+                    </div>
+                    <button type="button" className="p2-row" onClick={props.onSignOut}>
+                        {t('تسجيل الخروج', 'Sign out')}
+                        <span className="p2-row-go">
+                            <Icon name="chevron" size={16} />
+                        </span>
+                    </button>
+                    <p className="p2-plan-note">{t('الخروج بيقفل الجلسة على السيرفر كمان، مش على الموبايل بس.', 'Signing out ends the session on the server too, not only on the phone.')}</p>
+                </div>
+            ) : null}
         </div>
     );
 }
