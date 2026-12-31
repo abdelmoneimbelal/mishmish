@@ -1367,3 +1367,19 @@ html[data-theme="dark"] .p2-home-hero { border-color: rgba(255, 122, 53, 0.34); 
 .p2-head-title, .p2-kicker { text-align: start; }
 .p2-head > div { text-align: start !important; flex: 1; }
 .p2-head-title, .p2-kicker { text-align: start !important; }
+
+/* Onboarding belongs to مشمش too: the cat asks, the answers are his cards. */
+.mm-onb { display: flex; justify-content: center; margin: 6px 0 2px; }
+.p2-onb-q { font: 900 27px/1.3 var(--font-ar); color: var(--ink); letter-spacing: 0; text-align: start; }
+.p2-onb-lead { font: 700 13.5px/1.6 var(--font-ar); color: var(--ink-2, #6b5445); text-align: start; }
+.p2-onb-opts > * {
+    border-radius: 20px; border: 2px solid var(--line); background: var(--mm-paper);
+    box-shadow: 0 4px 0 var(--line-strong); padding: 14px 16px; min-height: 66px; text-align: start;
+}
+.p2-onb-opts > *:active { transform: translateY(3px); box-shadow: 0 0 0 var(--line-strong); }
+.p2-onb-bar { height: 8px; border-radius: 6px; background: var(--mm-ring-bg); overflow: hidden; }
+.p2-onb-bar > * { background: var(--mm-terra); height: 100%; border-radius: 6px; }
+.p2-wordmark { font: 900 18px/1 var(--font-ar); color: var(--mm-terra); }
+/* The page head: the title sits at the start edge, never floating in the middle. */
+.p2-head { justify-content: flex-start; }
+.p2-head > div { margin-inline-end: auto; }

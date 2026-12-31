@@ -12,6 +12,9 @@ const listeners = new Set<() => void>();
 /** The phone's language, as far as the app is concerned: Arabic if the phone is in
  *  Arabic, English if it is in English, and Arabic for anything else. */
 export function deviceLang(): Lang {
+    // مشمش is an Arabic app for Arabic speakers: the phone's language never
+    // decides it. English stays a choice in the settings.
+    return 'ar';
     try {
         const list = [navigator.language, ...(navigator.languages || [])]
             .filter(Boolean)

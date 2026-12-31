@@ -4,6 +4,7 @@ import type { Level, Purpose } from './content';
 import { Icon } from './ui';
 import { ar } from './numbers';
 import { t } from './chrome';
+import { Mascot } from './mishmish';
 
 const STEPS = 3;
 
@@ -79,6 +80,7 @@ export function OnboardingView(props: {
                 <i style={{ width: `${((step + 1) / STEPS) * 100}%` }} />
             </div>
 
+            <div className="mm-onb"><Mascot size={96} mood="idle" /></div>
             <h1 className="p2-onb-q">{questions[step].title}</h1>
             <p className="p2-onb-lead">{questions[step].lead}</p>
 
